@@ -4,8 +4,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <title>账号管理 · 静默小队</title>
-<link rel="icon" href="game.icon.png"><link rel="stylesheet" href="admin.css?v=cloud1">
-<script defer src="config.js?v=cloud1"></script><script defer src="admin.js?v=cloud2"></script></head>
+<link rel="icon" href="game.icon.png"><link rel="stylesheet" href="admin.css?v=play1">
+<script defer src="config.js?v=cloud1"></script><script defer src="admin.js?v=play1"></script></head>
 <body><main>
 <header><img src="game.icon.png" width="48" height="48" alt=""><div><b>SILENT <em>SQWAD</em></b><small>静默小队　 /　 账号管理</small></div></header>
 <section id="gate">
@@ -19,11 +19,13 @@
 <div class="bar"><h1>玩家账号</h1><button id="logout">退出管理</button></div>
 <form id="manage">
 <label>游戏账号<input id="name" autocomplete="off" autocapitalize="none" pattern="[A-Za-z0-9_]{1,32}" placeholder="英文、数字或下划线" maxlength="32" required></label>
-<button value="lookup">查询存档</button>
+<button value="lookup">查询状态与存档</button>
 <label>玩家新密码<input type="password" autocomplete="new-password" id="newPassword" placeholder="至少 5 位数字，查询时留空" minlength="5" inputmode="numeric"></label>
 <div class="bar"><button value="create">创建账号</button><button value="reset">重置密码</button></div>
-</form>
 <p role="status" id="result"></p>
+<button value="kick" id="kick" hidden>强制下线</button>
+<button value="clear" id="clear" hidden>解除异常占用</button>
+</form>
 </section>
 <a href="../silent-sqwad/">打开静默小队</a>　 · 　<a href="./local/">旧版账号簿</a>
 </main></body></html>

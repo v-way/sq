@@ -20,3 +20,8 @@ button{background:#ffc15b;color:#09161a;font-weight:bold;cursor:pointer;border-c
 :disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:2px solid #ffcf7c}
 a{text-decoration:none}
+
+#result:empty{display:none}
+#result{margin:0;color:#bce6dc}
+#kick{background:#462022;color:#ffcec1;border-color:#a55648}
+#clear{background:#173833;color:#b7f9e3;border-color:#49877c}
