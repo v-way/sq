@@ -16,6 +16,14 @@ async function decode(text){
  if(!Array.isArray(rows)||rows.some(r=>!/^[a-z0-9_]{1,32}$/.test(r.name)||typeof r.hash!=='string'||typeof r.salt!=='string'))throw Error()
  return rows
 }
+async function publish(rows){
+ const index={}
+ for(const {name,salt,hash} of rows){
+  const id=b64(await crypto.subtle.digest('SHA-256',encoder.encode(name)))
+  index[id]={salt,hash}
+ }
+ if(key&&snapshot===localStorage.getItem(store))localStorage.setItem('sq-local-players-v1',JSON.stringify(index))
+}
 function cancel(){
  $('manage').reset()
  $('name').readOnly=false
@@ -62,6 +70,7 @@ $('login').onsubmit=async e=>{
   await decode(JSON.stringify(seal))
   snapshot=localStorage.getItem(store)
   if(snapshot)records=await decode(snapshot)
+  await publish(records)
   draw()
   $('gate').hidden=true
   $('desk').hidden=false
@@ -78,6 +87,7 @@ async function persist(rows){
  const text=JSON.stringify({iv:b64(iv),data:b64(data)})
  localStorage.setItem(store,text)
  snapshot=text;records=rows
+ await publish(rows)
  cancel();draw()
 }
 $('manage').onsubmit=async e=>{
