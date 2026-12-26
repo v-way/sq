@@ -2,31 +2,28 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>SQ · 账号管理</title>
-<link rel="icon" href="game.icon.png"><link rel="stylesheet" href="admin.css">
-<script defer src="seal.js"></script><script defer src="admin.js"></script></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>账号管理 · 静默小队</title>
+<link rel="icon" href="game.icon.png"><link rel="stylesheet" href="admin.css?v=cloud1">
+<script defer src="config.js?v=cloud1"></script><script defer src="admin.js?v=cloud1"></script></head>
 <body><main>
 <header><img src="game.icon.png" width="48" height="48" alt=""><div><b>SILENT <em>SQWAD</em></b><small>静默小队　 /　 账号管理</small></div></header>
 <section id="gate">
 <h1>管理员登录</h1>
-<form id="login" method="post">
-<input type="password" id="secret" aria-label="管理密码" placeholder="管理密码" autocomplete="current-password" required>
-<button>进入后台</button></form>
-<p id="notice" role="status"></p>
+<form id="login">
+<label>管理密码<input type="password" id="secret" autocomplete="current-password" required disabled></label>
+<button disabled>进入后台</button></form>
+<p id="notice" role="status">正在连接云端管理服务…</p>
 </section>
 <section id="desk" hidden>
-<div class="bar"><h1>玩家账号</h1><button id="logout">退出</button></div>
-<small>在同一浏览器打开游戏即可登录。备份只含账号，不含游戏进度。</small>
-<form id="manage" method="post">
-<input id="name" aria-label="账号名" autocomplete="off" autocapitalize="none" pattern="[A-Za-z0-9_]{1,32}" placeholder="账号名（英文、数字或下划线）" maxlength="32" required>
-<input type="password" autocomplete="new-password" id="password" placeholder="玩家密码（5 位数字）" aria-label="玩家密码" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" title="请输入 5 位数字" required>
-<button id="submit">创建账号</button>
-<button id="cancel" class="secondary" type="button" hidden>取消修改</button></form>
-<p role="status" id="message"></p>
-<ul id="accounts"></ul>
-<div class="bar"><button class="secondary" id="save">导出备份</button><button class="secondary" id="restore">导入备份</button></div>
-<input type="file" id="file" hidden accept=".json">
+<div class="bar"><h1>玩家账号</h1><button id="logout">退出管理</button></div>
+<form id="manage">
+<label>游戏账号<input id="name" autocomplete="off" autocapitalize="none" pattern="[A-Za-z0-9_]{1,32}" placeholder="英文、数字或下划线" maxlength="32" required></label>
+<button value="lookup">查询存档</button>
+<label>玩家新密码<input type="password" autocomplete="new-password" id="newPassword" placeholder="5 位数字，查询时留空" maxlength="5" inputmode="numeric"></label>
+<div class="bar"><button value="create">创建账号</button><button value="reset">重置密码</button></div>
+</form>
+<p role="status" id="result"></p>
 </section>
-<a href="../silent-sqwad/">打开静默小队　›</a>
+<a href="../silent-sqwad/">打开静默小队</a>　 · 　<a href="./local/">旧版账号簿</a>
 </main></body></html>

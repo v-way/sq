@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>SQ · 账号管理</title>
+<link rel="icon" href="../game.icon.png"><link rel="stylesheet" href="admin.css">
+<script defer src="seal.js"></script><script defer src="admin.js"></script></head>
+<body><main>
+<header><img src="game.icon.png" width="48" height="48" alt=""><div><b>SILENT <em>SQWAD</em></b><small>静默小队　 /　 账号管理</small></div></header>
+<section id="gate">
+<h1>管理员登录</h1>
+<form id="login" method="post">
+<input type="password" id="secret" aria-label="管理密码" placeholder="管理密码" autocomplete="current-password" required>
+<button>进入后台</button></form>
+<p id="notice" role="status"></p>
+</section>
+<section id="desk" hidden>
+<div class="bar"><h1>玩家账号</h1><button id="logout">退出</button></div>
+<small>旧版账号仅供本机备份。请在云端创建同名账号，使用原密码后首次登录可选择导入。</small>
+<form id="manage" method="post">
+<input id="name" aria-label="账号名" autocomplete="off" autocapitalize="none" pattern="[A-Za-z0-9_]{1,32}" placeholder="账号名（英文、数字或下划线）" maxlength="32" required>
+<input type="password" autocomplete="new-password" id="password" placeholder="玩家密码（5 位数字）" aria-label="玩家密码" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" title="请输入 5 位数字" required>
+<button id="submit">创建账号</button>
+<button id="cancel" class="secondary" type="button" hidden>取消修改</button></form>
+<p role="status" id="message"></p>
+<ul id="accounts"></ul>
+<div class="bar"><button class="secondary" id="save">导出备份</button><button class="secondary" id="restore">导入备份</button></div>
+<input type="file" id="file" hidden accept=".json">
+</section>
+<a href="../../silent-sqwad/">打开静默小队　›</a>
+</main></body></html>
