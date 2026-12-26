@@ -20,7 +20,7 @@
 <small>本机账号簿，未连接游戏。清除浏览器数据前请导出备份。</small>
 <form id="manage" method="post">
 <input id="name" aria-label="账号名" autocomplete="off" autocapitalize="none" pattern="[A-Za-z0-9_]{1,32}" placeholder="账号名（英文、数字或下划线）" maxlength="32" required>
-<input type="password" autocomplete="new-password" id="password" placeholder="玩家密码（至少 8 位）" aria-label="玩家密码" minlength="8" maxlength="128" required>
+<input type="password" autocomplete="new-password" id="password" placeholder="玩家密码（5 位数字）" aria-label="玩家密码" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" title="请输入 5 位数字" required>
 <button id="submit">创建账号</button>
 <button id="cancel" class="secondary" type="button" hidden>取消修改</button></form>
 <p role="status" id="message"></p>

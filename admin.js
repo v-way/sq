@@ -88,6 +88,7 @@ $('manage').onsubmit=async e=>{
  }
  $('submit').disabled=true
  try{
+  if(!/^[0-9]{5}$/.test($("password").value)){$("message").textContent="请输入 5 位数字。";return}
   const salt=random(16),hash=b64(await derive($('password').value,salt))
   if(active!==key)return
   await persist([{name,salt:b64(salt),hash},...records.filter(r=>r.name!==name)])
