@@ -60,7 +60,7 @@ el('manage').onsubmit=async e=>{
  const name=el('name').value.toLowerCase()
  const body={action,name}
  if(action!=='lookup'){
-  if(!/^[0-9]{5}$/.test(password.value)){result.textContent='请设置5 位数字密码。';return}
+  if(!/^[0-9]{5,}$/.test(password.value)){result.textContent='请设置至少 5 位数字密码。';return}
   if(action==='reset'&&!confirm('重置 '+name+' 的登录密码？原有进度将保留。'))return
   body.password=password.value
  }
