@@ -12,6 +12,8 @@ let token='',expiry
 if(config && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.url) && /^sb_publishable_[\w-]+$/.test(config.key)){
  secret.disabled=el('login').querySelector('button').disabled=false
  notice.textContent='仅限管理员。离开或刷新此页面将退出管理。'
+}else{
+ notice.textContent='账号配置未加载，请刷新页面重试。'
 }
 async function call(path,body,auth=''){
  const headers={apikey:config.key,'Content-Type':'application/json'}
