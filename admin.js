@@ -1,5 +1,5 @@
 'use strict'
-const config=window.sqwadAdminConfig
+const config=window.squadAdminConfig
 const el=id=>document.getElementById(id)
 const notice=el('notice'),result=el('result'),secret=el('secret'),password=el('newPassword')
 let stamp=null
